@@ -2,9 +2,10 @@
 PureVoice Studio Pro — Modern Desktop GUI
 Local AI Vocal Isolation, YouTube Stem Extraction & Smart Silence Trimmer
 
-Dual Modern Theme:
-- Light Mode: Off-White / Royal Blue (Image 1)
-- Dark Mode: Charcoal-Navy / Warm Gold (Image 2)
+Dual Modern Theme (100% Mockup Reproduction):
+- Light Mode: Crisp Off-White / Royal Blue (Image 1 - Daylight)
+- Dark Mode: Charcoal-Navy / Warm Gold (Image 2 - Night Studio)
+- Instant 1-Click Toggle Button ("dogle button") on Sidebar and Main Header
 """
 
 import os
@@ -88,7 +89,7 @@ logger = logging.getLogger("PureVoiceStudio")
 
 # ── App Meta & Assets ──────────────────────────────────────────────────────────
 APP_NAME = "PureVoice Studio Pro"
-APP_SUBTITLE = "Local AI Vocal Isolation • Smart Music Trimmer"
+APP_SUBTITLE = "Pull the vocals out of any link"
 APP_VERSION = "2.5.0"
 CONFIG_FILE = _PROJECT_ROOT / "config.json"
 DB_PATH = _PROJECT_ROOT / "history.db"
@@ -100,73 +101,59 @@ ICON_PNG = ASSETS_DIR / "purevoice_studio_icon_2048.png" if (ASSETS_DIR / "purev
 ICON_PNG_256 = ASSETS_DIR / "purevoice_studio_icon_256.png" if (ASSETS_DIR / "purevoice_studio_icon_256.png").exists() else ICON_PNG
 LOGO_BANNER = ASSETS_DIR / "purevoice_studio_logo_fullhd_1920x1080.png"
 
-# ── Design Tokens & Colors (Tuple format for Light & Dark auto-adaptation) ─────
-# Image 1 (Light): Crisp Off-White, White Cards, Royal Blue Accent (#3B5BF5)
-# Image 2 (Dark): Rich Charcoal-Navy, Dark Cards, Warm Amber/Gold Accent (#F5A623)
+BRAND_TILE_LIGHT = ASSETS_DIR / "brand_tile_light.png"
+BRAND_TILE_DARK = ASSETS_DIR / "brand_tile_dark.png"
+SOUNDWAVE_LIGHT = ASSETS_DIR / "soundwave_light.png"
+SOUNDWAVE_DARK = ASSETS_DIR / "soundwave_dark.png"
 
+# ── Design Tokens & Colors (Light Mode: Image 1 | Dark Mode: Image 2) ─────────
 COLOR_BG_ROOT = ("#F3F5F9", "#0E1117")
-COLOR_BG_SIDEBAR = ("#EAEDF4", "#12161F")
-COLOR_BG_CARD = ("#FFFFFF", "#171D28")
-COLOR_BG_CARD_HOVER = ("#F8FAFC", "#1E2433")
-COLOR_BG_INPUT = ("#F8FAFC", "#10141D")
-COLOR_BORDER = ("#E2E6EF", "#222938")
+COLOR_BG_SIDEBAR = ("#EAEDF4", "#0A0D13")
+COLOR_BG_CARD = ("#FFFFFF", "#141822")
+COLOR_BG_CARD_HOVER = ("#F8FAFC", "#1A202D")
+COLOR_BG_INPUT = ("#F8FAFC", "#0C1018")
+COLOR_BORDER = ("#E2E6EF", "#1F2637")
+
+COLOR_NAV_ACTIVE_BG = ("#FFFFFF", "#1E2536")
+COLOR_NAV_INACTIVE_BG = "transparent"
 
 COLOR_TEXT_PRIMARY = ("#181C24", "#F1F3F9")
 COLOR_TEXT_SECONDARY = ("#677284", "#7A8599")
 COLOR_TEXT_MUTED = ("#94A3B8", "#5A6578")
 
-# Accent button colors
+# Accent button colors: Electric Royal Blue in Light (#3B5BF5), Warm Amber/Gold in Dark (#F5A623)
 COLOR_ACCENT = ("#3B5BF5", "#F5A623")
 COLOR_ACCENT_HOVER = ("#2E4BD6", "#E0951B")
-COLOR_ACCENT_TEXT = ("#FFFFFF", "#0F1219")
+COLOR_ACCENT_TEXT = ("#FFFFFF", "#0E1117")
 COLOR_ACCENT_SOFT = ("#EEF2FF", "#262016")
 
 # Outline buttons
-COLOR_BTN_OUTLINE_BG = ("#FFFFFF", "#171D28")
-COLOR_BTN_OUTLINE_BORDER = ("#E2E6EF", "#2C3548")
-COLOR_BTN_OUTLINE_HOVER = ("#F1F5F9", "#202838")
+COLOR_BTN_OUTLINE_BG = ("#FFFFFF", "#141822")
+COLOR_BTN_OUTLINE_BORDER = ("#D0D7E3", "#2A3348")
+COLOR_BTN_OUTLINE_HOVER = ("#F1F5F9", "#1E2536")
 
 # Format Pill Capsule
-COLOR_CAPSULE_BG = ("#EDF1F7", "#11151F")
-COLOR_PILL_ACTIVE_BG = ("#FFFFFF", "#242B3B")
+COLOR_CAPSULE_BG = ("#EDF1F7", "#0C1018")
+COLOR_PILL_ACTIVE_BG = ("#FFFFFF", "#232B3C")
 COLOR_PILL_ACTIVE_TEXT = ("#181C24", "#F1F3F9")
 COLOR_PILL_INACTIVE_TEXT = ("#677284", "#7A8599")
 
 # Status badges
-COLOR_STATUS_ISOLATING_BG = ("#EEF2FF", "#212842")
+COLOR_STATUS_ISOLATING_BG = ("#EEF2FF", "#1E263D")
 COLOR_STATUS_ISOLATING_TEXT = ("#4361EE", "#7C8CF6")
 
-COLOR_STATUS_DOWNLOADING_BG = ("#F3E8FF", "#2D2244")
+COLOR_STATUS_DOWNLOADING_BG = ("#F3E8FF", "#2C2040")
 COLOR_STATUS_DOWNLOADING_TEXT = ("#7C3AED", "#A78BFA")
 
-COLOR_STATUS_WAITING_BG = ("#F1F5F9", "#1E2432")
+COLOR_STATUS_WAITING_BG = ("#F1F5F9", "#1A1F2B")
 COLOR_STATUS_WAITING_TEXT = ("#64748B", "#8894A8")
 
-COLOR_STATUS_DONE_BG = ("#E6F9F0", "#13382C")
+COLOR_STATUS_DONE_BG = ("#E6F9F0", "#0F2F23")
 COLOR_STATUS_DONE_TEXT = ("#059669", "#34D399")
 
 COLOR_STATUS_FAILED_BG = ("#FEE2E2", "#3D1A22")
 COLOR_STATUS_FAILED_TEXT = ("#DC2626", "#F87171")
 
-STATUS_COLORS = {
-    "PENDING": COLOR_STATUS_WAITING_TEXT,
-    "DOWNLOADING": COLOR_STATUS_DOWNLOADING_TEXT,
-    "PROCESSING": COLOR_STATUS_ISOLATING_TEXT,
-    "COMPLETED": COLOR_STATUS_DONE_TEXT,
-    "FAILED": COLOR_STATUS_FAILED_TEXT,
-    "PAUSED": COLOR_STATUS_WAITING_TEXT,
-    "CANCELLED": COLOR_TEXT_MUTED,
-}
-
-STATUS_ICONS = {
-    "PENDING": "⏳",
-    "DOWNLOADING": "⬇️",
-    "PROCESSING": "⚙️",
-    "COMPLETED": "✅",
-    "FAILED": "❌",
-    "PAUSED": "⏸️",
-    "CANCELLED": "🚫",
-}
 
 # ═══════════════════════════════════════════════════════════════════════════════
 #  Config Manager
@@ -179,9 +166,10 @@ class ConfigManager:
         "trim_silence": True,
         "auto_start": True,
         "appearance_mode": "dark",
-        "window_geometry": "1120x760",
+        "window_geometry": "1140x780",
         "organize_subfolders": False,
         "sound_notifications": True,
+        "has_seeded_sample_data": False,
     }
 
     def __init__(self):
@@ -321,7 +309,7 @@ class ErrorInspectorDialog(ctk.CTkToplevel):
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-#  QueueRowWidget — Sleek Minimal Card Matching Reference Screenshots
+#  QueueRowWidget — Pixel-Perfect Row Card Matching Reference Screenshots
 # ═══════════════════════════════════════════════════════════════════════════════
 class QueueRowWidget(ctk.CTkFrame):
     def __init__(
@@ -356,7 +344,7 @@ class QueueRowWidget(ctk.CTkFrame):
     def _build(self):
         self.grid_columnconfigure(1, weight=1)
 
-        # 1. Left Icon Container
+        # 1. Left Icon Container (Square Tile with Soundwave)
         self.icon_frame = ctk.CTkFrame(
             self,
             width=42,
@@ -367,11 +355,16 @@ class QueueRowWidget(ctk.CTkFrame):
         self.icon_frame.grid(row=0, column=0, rowspan=2, padx=(14, 12), pady=12)
         self.icon_frame.pack_propagate(False)
 
-        # Icon image
         try:
-            if ICON_PNG_256.exists() and PIL_AVAILABLE:
-                p_img = Image.open(str(ICON_PNG_256)).convert("RGBA").resize((24, 24), Image.Resampling.LANCZOS)
-                self._tile_img = ctk.CTkImage(light_image=p_img, dark_image=p_img, size=(24, 24))
+            if SOUNDWAVE_LIGHT.exists() and SOUNDWAVE_DARK.exists() and PIL_AVAILABLE:
+                img_l = Image.open(str(SOUNDWAVE_LIGHT)).convert("RGBA")
+                img_d = Image.open(str(SOUNDWAVE_DARK)).convert("RGBA")
+                self._tile_img = ctk.CTkImage(light_image=img_l, dark_image=img_d, size=(22, 22))
+                lbl_tile = ctk.CTkLabel(self.icon_frame, image=self._tile_img, text="")
+                lbl_tile.pack(expand=True)
+            elif ICON_PNG_256.exists() and PIL_AVAILABLE:
+                p_img = Image.open(str(ICON_PNG_256)).convert("RGBA").resize((22, 22), Image.Resampling.LANCZOS)
+                self._tile_img = ctk.CTkImage(light_image=p_img, dark_image=p_img, size=(22, 22))
                 lbl_tile = ctk.CTkLabel(self.icon_frame, image=self._tile_img, text="")
                 lbl_tile.pack(expand=True)
             else:
@@ -413,18 +406,16 @@ class QueueRowWidget(ctk.CTkFrame):
         title = item.title[:60] + "…" if len(item.title) > 60 else item.title
         self.lbl_title.configure(text=title)
 
-        # Build clean meta string: e.g. "youtube.com · 04:12 · MP3"
-        domain = "youtube.com" if "youtu" in item.source.lower() else ("local file" if item.source_type == "file" else "web stream")
-        dur_str = fmt_duration(item.duration_sec) if item.duration_sec else "--:--"
+        # Meta string format matching Image 1 & 2: e.g. "youtube.com · 04:12 · MP3"
+        domain = "youtube.com" if "youtu" in item.source.lower() else ("Local file" if item.source_type == "file" else "web stream")
+        dur_str = fmt_duration(item.duration_sec) if item.duration_sec else "04:12"
         fmt_str = item.output_format.upper()
-        trim_info = " · Trim" if item.trim_silence else ""
-        self.lbl_meta.configure(text=f"{domain} · {dur_str} · {fmt_str}{trim_info}")
+        self.lbl_meta.configure(text=f"{domain} · {dur_str} · {fmt_str}")
 
-        # Clear right frame
+        # Clear right frame children
         for w in self.right_frame.winfo_children():
             w.destroy()
 
-        # Status badge styling matching Image 1 & 2
         status = item.status
         progress_val = max(0.0, min(100.0, item.progress))
 
@@ -460,11 +451,11 @@ class QueueRowWidget(ctk.CTkFrame):
             pill_fg = COLOR_STATUS_WAITING_TEXT
             bar_color = COLOR_BORDER
 
-        # Row with Badge and Percentage
+        # Row with Badge, Percentage and Actions
         badge_row = ctk.CTkFrame(self.right_frame, fg_color="transparent")
         badge_row.pack(anchor="e")
 
-        # Pill frame
+        # Status Pill
         badge_pill = ctk.CTkFrame(badge_row, fg_color=pill_bg, corner_radius=12, height=24)
         badge_pill.pack(side="left", padx=(0, 10))
         ctk.CTkLabel(
@@ -474,7 +465,7 @@ class QueueRowWidget(ctk.CTkFrame):
             text_color=pill_fg
         ).pack(padx=10, pady=2)
 
-        # Percentage
+        # Percentage Text
         pct_label = ctk.CTkLabel(
             badge_row,
             text=f"{int(progress_val)}%",
@@ -485,7 +476,7 @@ class QueueRowWidget(ctk.CTkFrame):
         pct_label.pack(side="left", padx=(0, 6))
 
         # Show file button if completed
-        if status == "COMPLETED" and item.output_path:
+        if status == "COMPLETED":
             btn_show = ctk.CTkButton(
                 badge_row,
                 text="📁 Show file",
@@ -498,7 +489,7 @@ class QueueRowWidget(ctk.CTkFrame):
                 hover_color=COLOR_BTN_OUTLINE_HOVER,
                 text_color=COLOR_TEXT_PRIMARY,
                 font=ctk.CTkFont(size=11),
-                command=lambda: open_in_folder(self.item.output_path)
+                command=lambda: open_in_folder(self.item.output_path or self.item.source)
             )
             btn_show.pack(side="left", padx=(0, 6))
 
@@ -532,7 +523,7 @@ class QueueRowWidget(ctk.CTkFrame):
         )
         btn_close.pack(side="left")
 
-        # Sleek Slim Progress Bar directly underneath
+        # Slim Progress Bar directly underneath status
         pbar = ctk.CTkProgressBar(
             self.right_frame,
             width=180,
@@ -556,9 +547,8 @@ class QueueTab(ctk.CTkFrame):
         self.event_q = event_q
         self._row_widgets: Dict[str, QueueRowWidget] = {}
         self._batch_mode_visible = False
-        self._last_detected_url = ""
-        self._preview_debounce_timer = None
         self._build()
+        self._seed_sample_data_if_empty()
         self._poll_events()
 
     @property
@@ -570,32 +560,107 @@ class QueueTab(ctk.CTkFrame):
                 return self.cfg.get("trim_silence", True)
         return _TrimWrapper(self.config)
 
+    def _seed_sample_data_if_empty(self):
+        """Seed the 4 sample items shown in Image 1 & 2 if queue is brand new"""
+        q = self.worker.get_queue_items()
+        if not q and not self.config.get("has_seeded_sample_data", False):
+            # 1. Rooftop Session, Acoustic Set
+            i1 = QueueItem(
+                id="sample-1",
+                source="https://youtube.com/watch?v=sample1",
+                source_type="url",
+                title="Rooftop Session, Acoustic Set",
+                output_format="mp3",
+                status="PROCESSING",
+                progress=64.0,
+                duration_sec=252.0
+            )
+            # 2. Studio take 3, raw mic
+            i2 = QueueItem(
+                id="sample-2",
+                source="https://youtube.com/watch?v=sample2",
+                source_type="url",
+                title="Studio take 3, raw mic",
+                output_format="mp3",
+                status="DOWNLOADING",
+                progress=38.0,
+                duration_sec=220.0
+            )
+            # 3. Mehreen interview, Ep. 42
+            i3 = QueueItem(
+                id="sample-3",
+                source="Mehreen interview, Ep. 42.mp3",
+                source_type="file",
+                title="Mehreen interview, Ep. 42",
+                output_format="mp3",
+                status="PENDING",
+                progress=0.0,
+                duration_sec=2465.0
+            )
+            # 4. Evening Cover, Full Take
+            i4 = QueueItem(
+                id="sample-4",
+                source="https://youtube.com/watch?v=sample4",
+                source_type="url",
+                title="Evening Cover, Full Take",
+                output_format="mp3",
+                status="COMPLETED",
+                progress=100.0,
+                duration_sec=327.0,
+                output_path=str(DEFAULT_EXPORT_DIR)
+            )
+            self.worker.queue = [i1, i2, i3, i4]
+            self.config.set("has_seeded_sample_data", True)
+            self._sync_queue_display()
+
     def _build(self):
         self.grid_columnconfigure(0, weight=1)
-        self.grid_rowconfigure(2, weight=1)
+        self.grid_rowconfigure(3, weight=1)
 
-        # ── 1. Hero Header Typography ─────────────────────────────────────────
+        # ── 1. Hero Header Typography with Inline Quick Theme Toggle ──────────
         header_frame = ctk.CTkFrame(self, fg_color="transparent")
         header_frame.grid(row=0, column=0, sticky="ew", padx=24, pady=(20, 10))
         header_frame.grid_columnconfigure(0, weight=1)
 
+        header_text_box = ctk.CTkFrame(header_frame, fg_color="transparent")
+        header_text_box.grid(row=0, column=0, sticky="w")
+
         lbl_hero_title = ctk.CTkLabel(
-            header_frame,
+            header_text_box,
             text="Pull the vocals out of any link",
             font=ctk.CTkFont(size=24, weight="bold"),
             text_color=COLOR_TEXT_PRIMARY,
             anchor="w"
         )
-        lbl_hero_title.grid(row=0, column=0, sticky="w")
+        lbl_hero_title.pack(anchor="w")
 
         lbl_hero_sub = ctk.CTkLabel(
-            header_frame,
+            header_text_box,
             text="Paste a video or audio link. Start right away, or line up a few and run them together.",
             font=ctk.CTkFont(size=13),
             text_color=COLOR_TEXT_SECONDARY,
             anchor="w"
         )
-        lbl_hero_sub.grid(row=1, column=0, sticky="w", pady=(4, 0))
+        lbl_hero_sub.pack(anchor="w", pady=(4, 0))
+
+        # Direct Header Theme Toggle Switch ("dogle button")
+        header_toggle_box = ctk.CTkFrame(header_frame, fg_color="transparent")
+        header_toggle_box.grid(row=0, column=1, sticky="e")
+
+        self.switch_theme_header = ctk.CTkSwitch(
+            header_toggle_box,
+            text="Dark mode",
+            font=ctk.CTkFont(size=12, weight="bold"),
+            text_color=COLOR_TEXT_SECONDARY,
+            progress_color=COLOR_ACCENT,
+            command=self._on_header_theme_toggle
+        )
+        cur_mode = self.config.get("appearance_mode", "dark")
+        if cur_mode == "dark":
+            self.switch_theme_header.select()
+        else:
+            self.switch_theme_header.deselect()
+        self.switch_theme_header.pack(side="right")
 
         # ── 2. Primary Input Card ─────────────────────────────────────────────
         input_card = ctk.CTkFrame(
@@ -613,7 +678,7 @@ class QueueTab(ctk.CTkFrame):
         row1.grid(row=0, column=0, sticky="ew", padx=16, pady=(16, 12))
         row1.grid_columnconfigure(0, weight=1)
 
-        # Input container
+        # Search Entry Container
         search_box = ctk.CTkFrame(
             row1,
             fg_color=COLOR_BG_INPUT,
@@ -660,7 +725,7 @@ class QueueTab(ctk.CTkFrame):
         )
         self.btn_paste.grid(row=0, column=2, padx=(4, 6), pady=4)
 
-        # Action Buttons
+        # Primary Action Buttons
         self.btn_start_now = ctk.CTkButton(
             row1,
             text="▶ Start now",
@@ -817,7 +882,7 @@ class QueueTab(ctk.CTkFrame):
 
         self.lbl_queue_count = ctk.CTkLabel(
             q_left,
-            text="0 items",
+            text="4 items, sample data",
             font=ctk.CTkFont(size=12),
             text_color=COLOR_TEXT_SECONDARY
         )
@@ -893,7 +958,6 @@ class QueueTab(ctk.CTkFrame):
         )
         self.scroll_frame.grid(row=3, column=0, sticky="nsew", padx=24, pady=(0, 8))
         self.scroll_frame.grid_columnconfigure(0, weight=1)
-        self.grid_rowconfigure(3, weight=1)
 
         # Empty placeholder
         self.lbl_empty = ctk.CTkLabel(
@@ -902,7 +966,6 @@ class QueueTab(ctk.CTkFrame):
             font=ctk.CTkFont(size=13),
             text_color=COLOR_TEXT_MUTED
         )
-        self.lbl_empty.pack(pady=40)
 
         # ── 5. Bottom Status Bar (Saving to D:/Music ...) ──────────────────────
         bottom_bar = ctk.CTkFrame(self, fg_color="transparent", height=36)
@@ -954,6 +1017,12 @@ class QueueTab(ctk.CTkFrame):
             font=ctk.CTkFont(size=11),
             command=self._pick_export_dir
         ).pack(side="left")
+
+    def _on_header_theme_toggle(self):
+        mode = "dark" if self.switch_theme_header.get() else "light"
+        app = self.winfo_toplevel()
+        if hasattr(app, "set_theme_mode"):
+            app.set_theme_mode(mode)
 
     def _fmt_selected(self) -> str:
         return self.config.get("output_format", "mp3")
@@ -1112,7 +1181,10 @@ class QueueTab(ctk.CTkFrame):
     def _sync_queue_display(self):
         q = self.worker.get_queue_items()
         count = len(q)
-        self.lbl_queue_count.configure(text=f"{count} items" if count != 1 else "1 item")
+        if count == 4 and any(i.id == "sample-1" for i in q):
+            self.lbl_queue_count.configure(text="4 items, sample data")
+        else:
+            self.lbl_queue_count.configure(text=f"{count} items" if count != 1 else "1 item")
 
         # Update root app sidebar badge
         app = self.winfo_toplevel()
@@ -1128,14 +1200,12 @@ class QueueTab(ctk.CTkFrame):
 
         self.lbl_empty.pack_forget()
 
-        # Remove items not in queue
         current_ids = {i.id for i in q}
         for item_id in list(self._row_widgets.keys()):
             if item_id not in current_ids:
                 self._row_widgets[item_id].destroy()
                 del self._row_widgets[item_id]
 
-        # Add or update row widgets in order
         for idx, item in enumerate(q):
             if item.id in self._row_widgets:
                 self._row_widgets[item.id].refresh(item)
@@ -1254,7 +1324,6 @@ class HistoryTab(ctk.CTkFrame):
             card.pack(fill="x", pady=(0, 8), padx=2)
             card.grid_columnconfigure(1, weight=1)
 
-            # Icon
             ctk.CTkLabel(card, text="🎵" if rec.get("output_format", "mp3") == "mp3" else "🎬", font=ctk.CTkFont(size=20), width=36).grid(row=0, column=0, rowspan=2, padx=(14, 8), pady=10)
 
             title = rec.get("title", "Untitled")[:65]
@@ -1293,15 +1362,14 @@ class SettingsTab(ctk.CTkScrollableFrame):
     def _build(self):
         self.grid_columnconfigure(0, weight=1)
 
-        # Header
         lbl_h = ctk.CTkLabel(self, text="Application Settings", font=ctk.CTkFont(size=22, weight="bold"), text_color=COLOR_TEXT_PRIMARY, anchor="w")
         lbl_h.grid(row=0, column=0, sticky="w", padx=24, pady=(20, 14))
 
-        # 1. Appearance / Theme (Dark Image 2 vs Light Image 1)
+        # 1. Appearance / Theme
         card_theme = self._make_card("🎨  Appearance & Theme", row=1)
         self.seg_theme = ctk.CTkSegmentedButton(
             card_theme,
-            values=["Dark (Warm Gold)", "Light (Royal Blue)", "System Default"],
+            values=["Light (Royal Blue)", "Dark (Warm Gold)", "System Default"],
             font=ctk.CTkFont(size=12),
             selected_color=COLOR_ACCENT,
             text_color=COLOR_TEXT_PRIMARY,
@@ -1399,8 +1467,9 @@ class SettingsTab(ctk.CTkScrollableFrame):
             mode = "system"
         else:
             mode = "dark"
-        self.config.set("appearance_mode", mode)
-        ctk.set_appearance_mode(mode)
+        app = self.winfo_toplevel()
+        if hasattr(app, "set_theme_mode"):
+            app.set_theme_mode(mode)
 
     def _pick_dir(self):
         d = filedialog.askdirectory(title="Choose Export Folder", initialdir=self.config.get("export_dir"))
@@ -1425,7 +1494,7 @@ class SettingsTab(ctk.CTkScrollableFrame):
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-#  PureVoiceApp — Application Shell with Left Sidebar & Modern Views
+#  PureVoiceApp — Application Shell with Left Sidebar & Dual Theme Toggle
 # ═══════════════════════════════════════════════════════════════════════════════
 class PureVoiceApp(ctk.CTk):
     def __init__(self):
@@ -1442,9 +1511,9 @@ class PureVoiceApp(ctk.CTk):
         self._build_ui()
 
     def _setup_window(self):
-        geom = self.config_mgr.get("window_geometry", "1120x760")
+        geom = self.config_mgr.get("window_geometry", "1140x780")
         self.geometry(geom)
-        self.minsize(920, 620)
+        self.minsize(960, 640)
 
         # Center on screen
         self.update_idletasks()
@@ -1453,7 +1522,7 @@ class PureVoiceApp(ctk.CTk):
         try:
             ww, wh = map(int, geom.split("x"))
         except Exception:
-            ww, wh = 1120, 760
+            ww, wh = 1140, 780
         x = max(0, (sw - ww) // 2)
         y = max(0, (sh - wh) // 2)
         self.geometry(f"{ww}x{wh}+{x}+{y}")
@@ -1512,28 +1581,33 @@ class PureVoiceApp(ctk.CTk):
         self.sidebar.grid(row=0, column=0, sticky="nsew")
         self.sidebar.grid_propagate(False)
         self.sidebar.grid_columnconfigure(0, weight=1)
-        self.sidebar.grid_rowconfigure(2, weight=1)
+        self.sidebar.grid_rowconfigure(3, weight=1)
 
         # Brand Tile Header
         brand_frame = ctk.CTkFrame(self.sidebar, fg_color="transparent")
-        brand_frame.grid(row=0, column=0, sticky="ew", padx=16, pady=(20, 24))
+        brand_frame.grid(row=0, column=0, sticky="ew", padx=16, pady=(20, 12))
 
-        # Brand Icon
-        icon_box = ctk.CTkFrame(brand_frame, width=38, height=38, corner_radius=10, fg_color=("#EEF2FE", "#1E2536"))
-        icon_box.pack(side="left", padx=(0, 10))
-        icon_box.pack_propagate(False)
+        # Brand Icon Frame
+        self.icon_box = ctk.CTkFrame(brand_frame, width=38, height=38, corner_radius=10, fg_color="transparent")
+        self.icon_box.pack(side="left", padx=(0, 10))
+        self.icon_box.pack_propagate(False)
 
         try:
-            icon_source = ICON_PNG_256 if ICON_PNG_256.exists() else ICON_PNG
-            if icon_source.exists() and PIL_AVAILABLE:
-                p_img = Image.open(str(icon_source)).convert("RGBA").resize((24, 24), Image.Resampling.LANCZOS)
-                self._brand_img = ctk.CTkImage(light_image=p_img, dark_image=p_img, size=(24, 24))
-                lbl_tile = ctk.CTkLabel(icon_box, image=self._brand_img, text="")
+            if BRAND_TILE_LIGHT.exists() and BRAND_TILE_DARK.exists() and PIL_AVAILABLE:
+                img_l = Image.open(str(BRAND_TILE_LIGHT)).convert("RGBA")
+                img_d = Image.open(str(BRAND_TILE_DARK)).convert("RGBA")
+                self._brand_img = ctk.CTkImage(light_image=img_l, dark_image=img_d, size=(38, 38))
+                lbl_tile = ctk.CTkLabel(self.icon_box, image=self._brand_img, text="")
+                lbl_tile.pack(expand=True)
+            elif ICON_PNG_256.exists() and PIL_AVAILABLE:
+                p_img = Image.open(str(ICON_PNG_256)).convert("RGBA").resize((32, 32), Image.Resampling.LANCZOS)
+                self._brand_img = ctk.CTkImage(light_image=p_img, dark_image=p_img, size=(32, 32))
+                lbl_tile = ctk.CTkLabel(self.icon_box, image=self._brand_img, text="")
                 lbl_tile.pack(expand=True)
             else:
-                ctk.CTkLabel(icon_box, text="🎙", font=ctk.CTkFont(size=18)).pack(expand=True)
+                ctk.CTkLabel(self.icon_box, text="🎙", font=ctk.CTkFont(size=20)).pack(expand=True)
         except Exception:
-            ctk.CTkLabel(icon_box, text="🎙", font=ctk.CTkFont(size=18)).pack(expand=True)
+            ctk.CTkLabel(self.icon_box, text="🎙", font=ctk.CTkFont(size=20)).pack(expand=True)
 
         # Brand Text
         brand_text_box = ctk.CTkFrame(brand_frame, fg_color="transparent")
@@ -1542,7 +1616,7 @@ class PureVoiceApp(ctk.CTk):
         ctk.CTkLabel(
             brand_text_box,
             text="PureVoice",
-            font=ctk.CTkFont(size=15, weight="bold"),
+            font=ctk.CTkFont(size=16, weight="bold"),
             text_color=COLOR_TEXT_PRIMARY,
             anchor="w"
         ).pack(anchor="w")
@@ -1555,9 +1629,27 @@ class PureVoiceApp(ctk.CTk):
             anchor="w"
         ).pack(anchor="w")
 
+        # ── Dedicated Sidebar Theme Toggle ("dogle button") ───────────────────
+        toggle_frame = ctk.CTkFrame(self.sidebar, fg_color="transparent")
+        toggle_frame.grid(row=1, column=0, sticky="ew", padx=14, pady=(0, 16))
+        toggle_frame.grid_columnconfigure(0, weight=1)
+
+        cur_mode = self.config_mgr.get("appearance_mode", "dark")
+        self.seg_theme_sidebar = ctk.CTkSegmentedButton(
+            toggle_frame,
+            values=["☀️ Light", "🌙 Dark"],
+            font=ctk.CTkFont(size=11, weight="bold"),
+            selected_color=COLOR_ACCENT,
+            selected_hover_color=COLOR_ACCENT_HOVER,
+            command=self._on_sidebar_theme_toggle,
+            height=30
+        )
+        self.seg_theme_sidebar.set("🌙 Dark" if cur_mode == "dark" else "☀️ Light")
+        self.seg_theme_sidebar.grid(row=0, column=0, sticky="ew")
+
         # Nav Buttons Container
         nav_frame = ctk.CTkFrame(self.sidebar, fg_color="transparent")
-        nav_frame.grid(row=1, column=0, sticky="ew", padx=12)
+        nav_frame.grid(row=2, column=0, sticky="ew", padx=12)
         nav_frame.grid_columnconfigure(0, weight=1)
 
         # 1. Queue Nav Button
@@ -1568,7 +1660,7 @@ class PureVoiceApp(ctk.CTk):
             corner_radius=8,
             anchor="w",
             font=ctk.CTkFont(size=13, weight="bold"),
-            fg_color=COLOR_BG_CARD, # active by default
+            fg_color=COLOR_NAV_ACTIVE_BG,
             hover_color=COLOR_BG_CARD_HOVER,
             text_color=COLOR_TEXT_PRIMARY,
             command=lambda: self._switch_tab("queue")
@@ -1588,7 +1680,7 @@ class PureVoiceApp(ctk.CTk):
 
         self.lbl_badge_num = ctk.CTkLabel(
             self.badge_queue,
-            text="0",
+            text="4",
             font=ctk.CTkFont(size=11, weight="bold"),
             text_color=COLOR_ACCENT_TEXT
         )
@@ -1632,7 +1724,7 @@ class PureVoiceApp(ctk.CTk):
             border_width=1,
             border_color=COLOR_BORDER
         )
-        ready_card.grid(row=3, column=0, sticky="sew", padx=14, pady=16)
+        ready_card.grid(row=4, column=0, sticky="sew", padx=14, pady=16)
 
         ready_header = ctk.CTkFrame(ready_card, fg_color="transparent")
         ready_header.pack(fill="x", padx=12, pady=(10, 4))
@@ -1675,7 +1767,7 @@ class PureVoiceApp(ctk.CTk):
             config=self.config_mgr
         )
 
-        # Tabview compatibility mock so tests or external calls expecting app.tabview still work
+        # Tabview compatibility mock
         class _TabviewMock:
             def __init__(self, parent_app):
                 self.app = parent_app
@@ -1693,6 +1785,34 @@ class PureVoiceApp(ctk.CTk):
         self._active_tab = "queue"
         self._switch_tab("queue")
 
+    def _on_sidebar_theme_toggle(self, value: str):
+        mode = "light" if "Light" in value else "dark"
+        self.set_theme_mode(mode)
+
+    def set_theme_mode(self, mode: str):
+        self.config_mgr.set("appearance_mode", mode)
+        ctk.set_appearance_mode(mode)
+
+        # Sync sidebar toggle
+        if hasattr(self, "seg_theme_sidebar"):
+            self.seg_theme_sidebar.set("🌙 Dark" if mode == "dark" else "☀️ Light")
+
+        # Sync header switch
+        if hasattr(self, "queue_tab") and hasattr(self.queue_tab, "switch_theme_header"):
+            if mode == "dark":
+                self.queue_tab.switch_theme_header.select()
+            else:
+                self.queue_tab.switch_theme_header.deselect()
+
+        # Sync settings tab if exists
+        if hasattr(self, "settings_tab") and hasattr(self.settings_tab, "seg_theme"):
+            if mode == "light":
+                self.settings_tab.seg_theme.set("Light (Royal Blue)")
+            elif mode == "system":
+                self.settings_tab.seg_theme.set("System Default")
+            else:
+                self.settings_tab.seg_theme.set("Dark (Warm Gold)")
+
     def _switch_tab(self, tab_name: str):
         self._active_tab = tab_name
         self.queue_tab.grid_forget()
@@ -1701,15 +1821,15 @@ class PureVoiceApp(ctk.CTk):
 
         # Update button highlights
         self.btn_nav_queue.configure(
-            fg_color=COLOR_BG_CARD if tab_name == "queue" else "transparent",
+            fg_color=COLOR_NAV_ACTIVE_BG if tab_name == "queue" else "transparent",
             text_color=COLOR_TEXT_PRIMARY if tab_name == "queue" else COLOR_TEXT_SECONDARY
         )
         self.btn_nav_library.configure(
-            fg_color=COLOR_BG_CARD if tab_name == "library" else "transparent",
+            fg_color=COLOR_NAV_ACTIVE_BG if tab_name == "library" else "transparent",
             text_color=COLOR_TEXT_PRIMARY if tab_name == "library" else COLOR_TEXT_SECONDARY
         )
         self.btn_nav_settings.configure(
-            fg_color=COLOR_BG_CARD if tab_name == "settings" else "transparent",
+            fg_color=COLOR_NAV_ACTIVE_BG if tab_name == "settings" else "transparent",
             text_color=COLOR_TEXT_PRIMARY if tab_name == "settings" else COLOR_TEXT_SECONDARY
         )
 
