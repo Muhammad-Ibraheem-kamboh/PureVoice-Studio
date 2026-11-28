@@ -1,0 +1,11 @@
+# Antigravity Context Filter - Prevent token bloat
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.wav
+*.mp3
+*.flac
+*.mp4
+*.log
+.git/

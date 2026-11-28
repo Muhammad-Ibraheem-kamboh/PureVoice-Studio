@@ -1,0 +1,19 @@
+# Python & virtual environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Local runtime outputs and temp
+temp/
+outputs/
+uploads/
+app.log
+history.db
+
+# Heavy model files
+models/*.onnx
+
+# OS files
+Thumbs.db
+desktop.ini

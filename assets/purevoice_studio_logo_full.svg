@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1080" width="1200" height="1080" fill="none">
+  <defs>
+    <linearGradient id="goldArcGrad" x1="176" y1="350" x2="848" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C89B3C" stop-opacity="0.72"/>
+      <stop offset="22%" stop-color="#DEB352" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#F8E294" stop-opacity="1"/>
+      <stop offset="78%" stop-color="#DEB352" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#C89B3C" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <linearGradient id="emeraldBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+
+    <linearGradient id="goldBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6DC84"/>
+      <stop offset="100%" stop-color="#CA9A34"/>
+    </linearGradient>
+
+    <linearGradient id="bowlFill" x1="512" y1="530" x2="512" y2="872" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D1FAE5" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#94A3B8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0F2922" stop-opacity="0.46"/>
+    </linearGradient>
+
+    <linearGradient id="bowlRim" x1="162" y1="545" x2="862" y2="545" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#A7F3D0" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#E2E8F0" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <linearGradient id="bowlOuterRim" x1="512" y1="545" x2="512" y2="872" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CBD5E1" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#6EE7B7" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#A7F3D0" stop-opacity="0.58"/>
+    </linearGradient>
+
+    <clipPath id="aboveWave">
+      <path d="M 100 0 L 924 0 L 924 556
+               C 844 532, 764 534, 676 566
+               C 596 595, 552 604, 512 604
+               C 472 604, 428 595, 348 566
+               C 260 534, 180 532, 100 556 Z"/>
+    </clipPath>
+
+    <clipPath id="insideBowl">
+      <path d="M 162 556
+               C 226 534, 294 544, 362 570
+               C 428 595, 472 604, 512 604
+               C 552 604, 596 595, 662 570
+               C 730 544, 798 534, 862 556
+               A 350 316 0 0 1 162 556 Z"/>
+    </clipPath>
+
+    <filter id="glassFilterBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="5.5"/>
+    </filter>
+  </defs>
+
+  <!-- Centered Emblem -->
+  <g transform="translate(216, -24) scale(0.75)">
+    <path d="M 176 516 A 336 336 0 0 1 848 516"
+          stroke="url(#goldArcGrad)" stroke-width="20" stroke-linecap="round"/>
+
+    <g clip-path="url(#insideBowl)" opacity="0.42" filter="url(#glassFilterBlur)">
+      <rect x="240" y="492" width="32" height="175" rx="16" fill="#E6B84C"/>
+      <rect x="304" y="422" width="32" height="275" rx="16" fill="#10B981"/>
+      <rect x="368" y="366" width="32" height="350" rx="16" fill="#10B981"/>
+      <rect x="432" y="418" width="32" height="335" rx="16" fill="#E6B84C"/>
+      <rect x="496" y="256" width="32" height="535" rx="16" fill="#10B981"/>
+      <rect x="560" y="330" width="32" height="425" rx="16" fill="#E6B84C"/>
+      <rect x="624" y="396" width="32" height="325" rx="16" fill="#10B981"/>
+      <rect x="688" y="438" width="32" height="260" rx="16" fill="#10B981"/>
+      <rect x="752" y="492" width="32" height="175" rx="16" fill="#E6B84C"/>
+    </g>
+
+    <g clip-path="url(#aboveWave)">
+      <rect x="240" y="492" width="32" height="150" rx="16" fill="url(#goldBar)"/>
+      <rect x="304" y="422" width="32" height="220" rx="16" fill="url(#emeraldBar)"/>
+      <rect x="368" y="356" width="32" height="286" rx="16" fill="url(#emeraldBar)"/>
+      <rect x="432" y="408" width="32" height="234" rx="16" fill="url(#goldBar)"/>
+      <rect x="496" y="256" width="32" height="386" rx="16" fill="url(#emeraldBar)"/>
+      <rect x="560" y="326" width="32" height="316" rx="16" fill="url(#goldBar)"/>
+      <rect x="624" y="392" width="32" height="250" rx="16" fill="url(#emeraldBar)"/>
+      <rect x="688" y="434" width="32" height="208" rx="16" fill="url(#emeraldBar)"/>
+      <rect x="752" y="492" width="32" height="150" rx="16" fill="url(#goldBar)"/>
+    </g>
+
+    <path d="M 162 556 C 226 534, 294 544, 362 570 C 428 595, 472 604, 512 604 C 552 604, 596 595, 662 570 C 730 544, 798 534, 862 556 A 350 316 0 0 1 162 556 Z"
+          fill="url(#bowlFill)" stroke="url(#bowlOuterRim)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M 164 556 C 228 534, 295 544, 362 570 C 428 595, 472 604, 512 604 C 552 604, 596 595, 662 570 C 729 544, 796 534, 860 556"
+          stroke="url(#bowlRim)" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- Clean Swiss-Modern Wordmark -->
+  <text x="600" y="848" text-anchor="middle"
+        font-family="'Segoe UI', 'Inter', 'DejaVu Sans', 'Liberation Sans', sans-serif"
+        font-size="108" font-weight="800" letter-spacing="10" fill="#F4F7F6">PUREVOICE</text>
+  <text x="600" y="934" text-anchor="middle"
+        font-family="'Segoe UI', 'Inter', 'DejaVu Sans', 'Liberation Sans', sans-serif"
+        font-size="48" font-weight="500" letter-spacing="22" fill="#E2B857">STUDIO</text>
+</svg>

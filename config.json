@@ -1,0 +1,11 @@
+{
+  "export_dir": "D:/Music",
+  "output_format": "mp3",
+  "auto_delete_source": true,
+  "trim_silence": true,
+  "auto_start": true,
+  "appearance_mode": "light",
+  "window_geometry": "1100x720",
+  "organize_subfolders": false,
+  "sound_notifications": true
+}
