@@ -164,6 +164,9 @@ class TestV2Upgrades(unittest.TestCase):
                 "duration_sec": 10.0,
             }
 
+        worker._running = False
+        if hasattr(worker, "_thread") and worker._thread.is_alive():
+            worker._thread.join(timeout=1.0)
         worker._is_paused = False
         with patch("core.queue_worker.separator_engine.process_track", side_effect=mock_process):
             worker._process_item(audio_items[0])

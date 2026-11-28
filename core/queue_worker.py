@@ -561,16 +561,14 @@ class QueueWorker:
 
         except InterruptedError:
             with self._lock:
-                if item.status != "PENDING":
-                    item.status = "CANCELLED"
-                    item.error_msg = "Cancelled by user"
+                item.status = "CANCELLED"
+                item.error_msg = "Cancelled by user"
                 self._emit_event("ITEM_CANCELLED", item=item)
         except Exception as e:
             with self._lock:
                 if self._cancel_requested:
-                    if item.status != "PENDING":
-                        item.status = "CANCELLED"
-                        item.error_msg = "Cancelled by user"
+                    item.status = "CANCELLED"
+                    item.error_msg = "Cancelled by user"
                     self._emit_event("ITEM_CANCELLED", item=item)
                 else:
                     item.status = "FAILED"

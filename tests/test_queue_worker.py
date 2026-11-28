@@ -97,7 +97,7 @@ class TestQueueWorker(unittest.TestCase):
         """Verify QueueWorker executes items sequentially in strict FIFO order."""
         processed_order = []
 
-        def mock_process(source, output_format, export_dir, auto_delete_source, progress_callback=None):
+        def mock_process(source, output_format, export_dir, auto_delete_source, progress_callback=None, **kwargs):
             processed_order.append(source)
             if progress_callback:
                 progress_callback("Processing complete")
@@ -154,7 +154,7 @@ class TestQueueWorker(unittest.TestCase):
             purge_temp_called.append(True)
             return 0
 
-        def blocking_process(source, output_format, export_dir, auto_delete_source, progress_callback=None):
+        def blocking_process(source, output_format, export_dir, auto_delete_source, progress_callback=None, **kwargs):
             if progress_callback:
                 progress_callback("Separating vocals with UVR-MDX-NET...")
             time.sleep(0.05)
@@ -198,7 +198,7 @@ class TestQueueWorker(unittest.TestCase):
 
     def test_event_queue_emissions(self):
         """Verify events (ITEMS_ADDED, QUEUE_STARTED, ITEM_STARTED, ITEM_COMPLETED, QUEUE_IDLE) are emitted."""
-        def mock_process(source, output_format, export_dir, auto_delete_source, progress_callback=None):
+        def mock_process(source, output_format, export_dir, auto_delete_source, progress_callback=None, **kwargs):
             if progress_callback:
                 progress_callback("Separating vocals...")
             return {
@@ -244,7 +244,7 @@ class TestQueueWorker(unittest.TestCase):
         purge_mem_mock = MagicMock()
         purge_temp_mock = MagicMock()
 
-        def mock_process(source, output_format, export_dir, auto_delete_source, progress_callback=None):
+        def mock_process(source, output_format, export_dir, auto_delete_source, progress_callback=None, **kwargs):
             return {
                 "status": "COMPLETED",
                 "title": "Hygiene Test",
@@ -301,7 +301,7 @@ class TestQueueWorker(unittest.TestCase):
 
     def test_history_db_logging_on_success(self):
         """Verify successful conversion is automatically committed to HistoryDB."""
-        def mock_process(source, output_format, export_dir, auto_delete_source, progress_callback=None):
+        def mock_process(source, output_format, export_dir, auto_delete_source, progress_callback=None, **kwargs):
             out_file = os.path.join(export_dir, "Nusrat_Vocals.mp3")
             with open(out_file, "w") as f:
                 f.write("mock audio")
