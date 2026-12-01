@@ -192,6 +192,11 @@ def download_output(filename):
     return send_from_directory(str(OUTPUT_DIR), filename, as_attachment=True)
 
 
+@app.route("/assets/<path:filename>")
+def serve_assets(filename):
+    return send_from_directory(str(BASE_DIR / "assets"), filename, as_attachment=False)
+
+
 if __name__ == "__main__":
     print("=" * 60)
     print(" PureVoice Studio - Music-Free Vocal Extractor ")
