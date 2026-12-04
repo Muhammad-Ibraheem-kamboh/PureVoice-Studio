@@ -1,29 +1,46 @@
+<div align="center">
+
+<img src="assets/purevoice_studio_icon.svg" alt="PureVoice Studio Pro Logo" width="96" />
+
 # PureVoice Studio Pro
+
+**High-Fidelity AI Vocal Isolation, YouTube Stem Extraction & Smart Silence Trimmer**
+
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Web_UI-Flask-0F172A?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![PyTorch & ONNX](https://img.shields.io/badge/AI-PyTorch_%2F_ONNX-10B981?style=for-the-badge&logo=pytorch&logoColor=white)](https://onnxruntime.ai/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-ibrahim--abdaal--portfolio.vercel.app-11120F?style=for-the-badge&logo=vercel&logoColor=C8F169)](https://ibrahim-abdaal-portfolio.vercel.app/work/purevoice-studio)
 
 ![PureVoice Studio Banner](assets/purevoice_studio_logo_fullhd_1920x1080.png)
 
-High-performance AI Vocal Isolation, YouTube Stem Extractor & Smart Music Gap Trimmer.
-
-## PureVoice Studio Cloud & Desktop UI
-
-## What you have
-- A **Colab notebook** that runs the heavy AI processing on a free GPU.
-- Inside the notebook a **Gradio web UI** (or simple form) where you paste a YouTube link, pick an output format (mp3 / mp4), enable *smart‑trim* and hit **Run**.
-- The processed files are automatically saved to your Google Drive folder `PureVoice_Studio_Outputs/` (subfolders `Vocals_Audio` and `Vocals_Video`).
-
-## How to use it
-1. **Open the notebook** – click the shortcut on your desktop **PureVoice Colab** or open this URL directly in a browser:
-   https://colab.research.google.com/drive/1yL2rqp_mhJydpJULNhui8iPgN2GhMl6D
-2. **Run *Step 1*** – installs dependencies and mounts your Google Drive (you’ll be asked to sign‑in). Accept the permission prompt.
-3. **Run *Step 2*** – a form appears. Paste the YouTube URL, choose the output format, toggle *Smart Trim* if you want the audio trimmed automatically, then click **Run**.
-4. **Wait a few seconds** – the GPU does the work (≈30 s for a 10‑minute track). The notebook shows the path of the saved file.
-5. **Find your result** – open the Drive folder `PureVoice_Studio_Outputs/` (you’ll see sub‑folders `Vocals_Audio` or `Vocals_Video`).
-
-## Optional: native Windows launcher
-If you prefer a single‑click Windows shortcut that opens the notebook, we’ve created one on your desktop (named **PureVoice Colab**). Double‑click it to launch the UI instantly.
-
-## No extra cost
-All steps use the free tier of Google Colab and your existing Google Drive – no paid services are required.
+</div>
 
 ---
-If you need anything else (e.g., a packaged `.exe` that launches the notebook or further UI tweaks), just let me know!
+
+## Overview
+
+**PureVoice Studio Pro** isolates clean vocal tracks from songs, lectures, Qawwalis, and Naats across two runtimes:
+
+1. **Local Desktop & Web Studio** (`desktop_app.py`, `app.py`, `separator_engine.py`)
+   - CustomTkinter desktop queue GUI with Daylight/Night themes and SQLite history (`core/history_db.py`, `core/queue_worker.py`)
+   - Local Flask web interface (`templates/index.html`) bound strictly to `127.0.0.1:5000`
+   - Hardware-throttled inference (`torch.set_num_threads(2)`, ONNX intra-op caps, `BELOW_NORMAL_PRIORITY_CLASS`, FFmpeg `-threads 2`) with zero-cache temp buffer cleanup
+   - Supports `320 kbps` MP3 export, lossless MP4 vocal remuxing, and smart silence gap trimming
+2. **Cloud GPU Notebook** (`PureVoice_Cloud.ipynb`)
+   - Google Colab Gradio notebook for fast GPU extraction directly into Google Drive (`PureVoice_Studio_Outputs/`)
+
+---
+
+## Quickstart (Local)
+
+```bash
+git clone https://github.com/Muhammad-Ibraheem-kamboh/PureVoice-Studio.git
+cd PureVoice-Studio
+python app.py          # Local Flask Web UI at http://127.0.0.1:5000
+# or
+python desktop_app.py  # Native CustomTkinter Desktop Studio
+```
+
+---
+
+Built by **[Muhammad Ibrahim (Abdaal)](https://ibrahim-abdaal-portfolio.vercel.app)**
